@@ -21,22 +21,31 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-     await client.connect();
+    //  await client.connect();
             //create the db;
     const roommateCollection = client.db("roommateDB").collection("roommates");
-
+                    //get
+    
+    app.get("/roommates", async(req,res)=>{
+        // const result = await roommateCollection.find().toArray();
+        // res.send(result)
+       
+        const result =await roommateCollection.find({availability: "available"}).limit(6).toArray();
+        res.send(result)
+    })
                     //post
     app.post("/roommates", async(req,res)=>{
         const roomMateData = req.body;
+        res.send(req)
             // cmd te dekhte parbo data gula
-        console.log(roomMateData);
+        // console.log(roomMateData);
                 //client er console e dekhte parbo data gula
-        res.send(roomMateData);
-        const result = await roommateCollection.insertOne(roomMateData)
-
+        // res.send(roomMateData);
+        const result = await roommateCollection.insertOne(roomMateData);
+        res.send(result)
     })
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     // Ensures that the client will close when you finish/error
@@ -44,7 +53,6 @@ async function run() {
   }
 }
 run().catch(console.dir);
-
 
 app.get("/", (req,res)=>{
     res.send("room mate server is running")

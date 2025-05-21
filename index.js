@@ -23,7 +23,18 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
      await client.connect();
             //create the db;
-    const roommateCollection = client.db("roommateDB").collection("roommates")
+    const roommateCollection = client.db("roommateDB").collection("roommates");
+
+                    //post
+    app.post("/roommates", async(req,res)=>{
+        const roomMateData = req.body;
+            // cmd te dekhte parbo data gula
+        console.log(roomMateData);
+                //client er console e dekhte parbo data gula
+        res.send(roomMateData);
+        const result = await roommateCollection.insertOne(roomMateData)
+
+    })
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");

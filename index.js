@@ -39,18 +39,38 @@ async function run() {
       // id pawar jonno const id = req.params.id  o lekha jay;
     const {id} = req.params;
     const query ={_id: new ObjectId(id)};
-    const result = await roommateCollection.findOne(query)
-    res.send(result)
+    const result = await roommateCollection.findOne(query);
+    res.send(result);
     })
-                    //post
+                //post
     app.post("/roommates", async(req,res)=>{
         const roomMateData = req.body;
             // cmd te dekhte parbo data gula
-        // console.log(roomMateData);
+        // console.log(req.body);
                 //client er console e dekhte parbo data gula
-        // res.send(roomMateData);
+        // res.send(req.body);
         const result = await roommateCollection.insertOne(roomMateData);
         res.send(result);
+    })
+            //update 
+    app.put("/roommates/:id",async(req,res)=>{
+      const id = req.params.id;
+      const filter = {_id: new ObjectId(id)};
+      const options = { upsert: true };
+      const updateRoommateData = req.body;
+      console.log(updateRoommateData);
+      const updateDoc = {
+        $set: updateRoommateData,
+      }
+      const result = await roommateCollection.updateOne(filter, updateDoc, options);
+      res.send(result);
+    })
+          // delete
+    app.delete("/roommates/:id", async(req,res)=>{
+      const id = req.params.id;
+      const query = {_id: new ObjectId(id)};
+      const result = await roommateCollection.deleteOne(query);
+      res.send(result);
     })
     // Send a ping to confirm a successful connection
     // await client.db("admin").command({ ping: 1 });

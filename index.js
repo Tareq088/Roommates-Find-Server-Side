@@ -24,10 +24,15 @@ async function run() {
     //  await client.connect();
             //create the db;
     const roommateCollection = client.db("roommateDB").collection("roommates");
-                    //get
-    app.get("/roommates", async(req,res)=>{
+                    //get by limit
+    app.get("/roommates/limit", async(req,res)=>{
         const result =await roommateCollection.find({availability: "available"}).limit(6).toArray();
         res.send(result);
+    })
+    //       //get all data
+      app.get("/roommates", async(req,res)=>{
+      const result =await roommateCollection.find().toArray();
+      res.send(result);
     })
               // get data by id
     app.get("/roommates/:id", async(req,res)=>{

@@ -56,6 +56,7 @@ async function run() {
     app.put("/roommates/:id",async(req,res)=>{
       const id = req.params.id;
       const filter = {_id: new ObjectId(id)};
+          // optins are optional here
       const options = { upsert: true };
       const updateRoommateData = req.body;
       console.log(updateRoommateData);

@@ -1,7 +1,7 @@
 require('dotenv').config()
 const express = require('express');
 var cors = require('cors');
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const app = express();
 const port = process.env.PORT || 3000;
             //MIDDLEWARE
@@ -25,24 +25,27 @@ async function run() {
             //create the db;
     const roommateCollection = client.db("roommateDB").collection("roommates");
                     //get
-    
     app.get("/roommates", async(req,res)=>{
-        // const result = await roommateCollection.find().toArray();
-        // res.send(result)
-       
         const result =await roommateCollection.find({availability: "available"}).limit(6).toArray();
-        res.send(result)
+        res.send(result);
+    })
+              // get data by id
+    app.get("/roommates/:id", async(req,res)=>{
+      // id pawar jonno const id = req.params.id  o lekha jay;
+    const {id} = req.params;
+    const query ={_id: new ObjectId(id)};
+    const result = await roommateCollection.findOne(query)
+    res.send(result)
     })
                     //post
     app.post("/roommates", async(req,res)=>{
         const roomMateData = req.body;
-        res.send(req)
             // cmd te dekhte parbo data gula
         // console.log(roomMateData);
                 //client er console e dekhte parbo data gula
         // res.send(roomMateData);
         const result = await roommateCollection.insertOne(roomMateData);
-        res.send(result)
+        res.send(result);
     })
     // Send a ping to confirm a successful connection
     // await client.db("admin").command({ ping: 1 });

@@ -52,7 +52,7 @@ async function run() {
         const result = await roommateCollection.insertOne(roomMateData);
         res.send(result);
     })
-            //update 
+            //update (PUT) 
     app.put("/roommates/:id",async(req,res)=>{
       const id = req.params.id;
       const filter = {_id: new ObjectId(id)};
@@ -65,6 +65,20 @@ async function run() {
       }
       const result = await roommateCollection.updateOne(filter, updateDoc, options);
       res.send(result);
+    })
+            //update (PATCH) --LIKE COUNT
+    app.patch("/roommates/:id",async(req,res)=>{
+        const id = req.params.id;
+        const filter = {_id: new ObjectId(id)};
+            // optins are mandatory here
+        const options = { upsert: true };
+        const updateDoc = {
+          $inc: {
+            likeCount: 1
+          }
+        }
+        const result = await roommateCollection.updateOne(filter, updateDoc, options);
+        res.send(result);
     })
           // delete
     app.delete("/roommates/:id", async(req,res)=>{
